@@ -1,84 +1,85 @@
- <div class="min-h-screen bg-white p-10">
+<div class="min-h-screen bg-white p-10">
 
-      <!-- Grid Section -->
-      <div class="grid grid-cols-4 border border-gray-300">
+  <!-- Grid Section -->
+  <div class="grid grid-cols-4 border border-gray-300">
 
-        <!-- Card -->
-        <div class="p-6 border-r border-b border-gray-300 flex flex-col justify-between h-40">
-          <div class="text-gray-800 text-sm font-medium">Counter Value</div>
+    <!-- Counter Value -->
+    <div class="p-6 border-r border-b border-gray-300 flex flex-col justify-between h-40">
+      <div class="text-gray-800 text-sm font-medium">Counter Value</div>
 
-          <div class="text-3xl font-semibold text-black">
-            {{ count() }}
-          </div>
-
-          <div class="text-right text-gray-500 text-lg">→</div>
-        </div>
-
-        <!-- Increment -->
-        <div class="p-6 border-r border-b border-gray-300 flex flex-col justify-between h-40">
-          <div class="text-gray-800 text-sm font-medium">Increase</div>
-
-          <button 
-            (click)="increment()"
-            class="text-left text-black font-medium hover:underline">
-            Add +1
-          </button>
-
-          <div class="text-right text-gray-500 text-lg">→</div>
-        </div>
-
-        <!-- Decrement -->
-        <div class="p-6 border-r border-b border-gray-300 flex flex-col justify-between h-40">
-          <div class="text-gray-800 text-sm font-medium">Decrease</div>
-
-          <button 
-            (click)="decrement()"
-            [disabled]="count() === 0"
-            class="text-left text-black font-medium hover:underline disabled:text-gray-400">
-            Subtract -1
-          </button>
-
-          <div class="text-right text-gray-500 text-lg">→</div>
-        </div>
-
-        <!-- Reset -->
-        <div class="p-6 border-b border-gray-300 flex flex-col justify-between h-40">
-          <div class="text-gray-800 text-sm font-medium">Reset</div>
-
-          <button 
-            (click)="reset()"
-            class="text-left text-black font-medium hover:underline">
-            Reset to 0
-          </button>
-
-          <div class="text-right text-gray-500 text-lg">→</div>
-        </div>
-
+      <div class="text-3xl font-semibold text-black">
+        {{ count$ | async }}
       </div>
 
-      <!-- Bottom Section -->
-      <div class="mt-16">
-        <h1 class="text-4xl font-light text-gray-800 mb-6">
-          Counter System
-        </h1>
-
-        <div class="grid grid-cols-3 gap-10 text-sm text-gray-700">
-
-          <div>
-            <h2 class="font-semibold mb-2">State</h2>
-            <p>Managed using Angular signals for reactive updates.</p>
-          </div>
-
-          <div>
-            <h2 class="font-semibold mb-2">Logic</h2>
-            <p>Ensures counter never goes below zero with safe checks.</p>
-          </div>
-
-          <div>
-            <h2 class="font-semibold mb-2">UI</h2>
-            <p>Designed with a minimal enterprise grid system.</p>
-          </div>
-
-        </div> 
-      </div>   
+      <div class="text-right text-gray-500 text-lg">→</div>
     </div>
+
+    <!-- Increment -->
+    <div class="p-6 border-r border-b border-gray-300 flex flex-col justify-between h-40">
+      <div class="text-gray-800 text-sm font-medium">Increase</div>
+
+      <button 
+        (click)="inc()"
+        class="text-left text-black font-medium hover:underline">
+        Add +1
+      </button>
+
+      <div class="text-right text-gray-500 text-lg">→</div>
+    </div>
+
+    <!-- Decrement -->
+    <div class="p-6 border-r border-b border-gray-300 flex flex-col justify-between h-40">
+      <div class="text-gray-800 text-sm font-medium">Decrease</div>
+
+      <button 
+        (click)="dec()"
+        [disabled]="(count$ | async) === 0"
+        class="text-left text-black font-medium hover:underline disabled:text-gray-400">
+        Subtract -1
+      </button>
+
+      <div class="text-right text-gray-500 text-lg">→</div>
+    </div>
+
+    <!-- Reset -->
+    <div class="p-6 border-b border-gray-300 flex flex-col justify-between h-40">
+      <div class="text-gray-800 text-sm font-medium">Reset</div>
+
+      <button 
+        (click)="res()"
+        class="text-left text-black font-medium hover:underline">
+        Reset to 0
+      </button>
+
+      <div class="text-right text-gray-500 text-lg">→</div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="mt-16">
+    <h1 class="text-4xl font-light text-gray-800 mb-6">
+      CountCore System
+    </h1>
+
+    <div class="grid grid-cols-3 gap-10 text-sm text-gray-700">
+
+      <div>
+        <h2 class="font-semibold mb-2">State</h2>
+        <p>Managed centrally using NgRx store.</p>
+      </div>
+
+      <div>
+        <h2 class="font-semibold mb-2">Logic</h2>
+        <p>Reducer ensures predictable state updates with no negative values.</p>
+      </div>
+
+      <div>
+        <h2 class="font-semibold mb-2">Architecture</h2>
+        <p>Follows unidirectional data flow using actions, reducers, and selectors.</p>
+      </div>
+
+    </div> 
+  </div>   
+
+</div>

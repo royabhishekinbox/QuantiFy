@@ -1,5 +1,10 @@
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { selectCount } from '../../store/counter.selectors';
+import { increment, decrement, reset } from '../../store/counter.actions'; 
+
 
 @Component({
   selector: 'app-counter',
@@ -10,21 +15,22 @@ import { Component, signal } from '@angular/core';
 })
 export class CounterComponent {
 
-  count = signal(0);
+ count$: Observable<number>;
 
-  increment()
-  {
-    this.count.update(v=>v+1);
+  constructor(private store: Store) {
+    this.count$ = this.store.select(selectCount);
   }
 
-  decrement()
-  {
-    this.count.update(v=>(v>0?v-1:0));
+  inc() {
+    this.store.dispatch(increment());
   }
 
-  reset()
-  {
-    this.count.set(0);
+  dec() {
+    this.store.dispatch(decrement());
+  }
+
+  res() {
+    this.store.dispatch(reset());
   }
 
 }
